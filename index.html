@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Crumbs Cake Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <h2 class="pink">🍰 Sweet Crumbs</h2>
+    <ul>
+      <li onclick="showSection('home')" class="active" id="nav-home">Home</li>
+      <li onclick="showSection('shop')" id="nav-shop">Shop</li>
+      <li onclick="showSection('about')" id="nav-about">About</li>
+      <li onclick="showSection('gallery')" id="nav-gallery">Gallery</li>
+      <li onclick="showSection('contact')" id="nav-contact">Contact</li>
+    </ul>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Keranjang <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">✨ Homemade with Love</p>
+      <h1>
+        <span class="pink">SWEET</span><br />
+        <span class="green">CRUMBS</span>
+      </h1>
+      <p class="hero-sub">Kue lezat untuk momen spesialmu 🎂</p>
+      <button class="hero-btn" onclick="showSection('shop')">Pesan Sekarang</button>
+    </div>
+  </section>
+
+  <section id="shop" class="menu" style="display:none">
+    <h2>Kue Kami</h2>
+    <p class="section-subtitle">Pilih kue favoritmu 🛍️</p>
+    <div class="cards" id="shop-cards"></div>
+  </section>
+
+  <section id="about" class="about-section" style="display:none">
+    <div class="container">
+      <div class="about-header">
+        <h2>About Us</h2>
+        <p class="section-subtitle">Kenali kami lebih dekat 🌸</p>
+        <div class="divider"></div>
+      </div>
+      <div class="about-content">
+        <div class="image-wrapper">
+          <img src="pict/cake.jpg" class="about-img" alt="Sweet Crumbs" />
+        </div>
+        <div class="about-text">
+          <p class="highlight">Kelezatan di Setiap Gigitan</p>
+          <p>Sweet Crumbs adalah toko kue modern yang mengutamakan kualitas, rasa, dan tampilan yang <em>aesthetic</em>.</p>
+          <p>Setiap kue dibuat dengan penuh cinta dari bahan premium untuk momen spesialmu.</p>
+          <button class="btn-explore" onclick="showSection('gallery')">Explore Gallery →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery-section" style="display:none">
+    <div class="gallery-header">
+      <h2>Our Gallery</h2>
+      <p class="section-subtitle">Setiap gigitan punya ceritanya 🎨</p>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <div class="lightbox-overlay" id="lightbox-overlay" onclick="closeLightbox(event)">
+    <div class="lightbox-box">
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+      <button class="lightbox-prev" onclick="changeLightbox(-1)">‹</button>
+      <button class="lightbox-next" onclick="changeLightbox(1)">›</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-info">
+        <span id="lightbox-tag" class="overlay-tag"></span>
+        <h3 id="lightbox-name"></h3>
+        <p id="lightbox-desc"></p>
+        <div class="lightbox-bottom">
+          <span id="lightbox-price" class="lightbox-price"></span>
+          <button class="add-btn" id="lightbox-add-btn">+ Tambah ke Keranjang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="contact" class="menu light-bg" style="display:none">
+    <h2>Hubungi Kami</h2>
+    <div class="contact-info">
+      <div class="contact-item">📸 Instagram: @sweetcrumbs</div>
+      <div class="contact-item">💬 WhatsApp: 08xxxxxxx</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Sweet Crumbs — Made with 🎂 & love</p>
+  </footer>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCartOutside(event)">
+    <div class="cart-panel" id="cart-panel">
+      <div class="cart-header">
+        <h3>🛒 Keranjang Saya</h3>
+        <button class="close-cart" onclick="closeCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <div class="cart-empty">Keranjang masih kosong.</div>
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-summary">
+          <span>Total</span>
+          <span class="cart-total-price" id="cart-total">Rp 0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">🎉 Pesan Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+
+</body>
+</html>
